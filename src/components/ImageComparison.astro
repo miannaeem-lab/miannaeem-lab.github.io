@@ -1,0 +1,179 @@
+---
+interface Props {
+	before: string;
+	after: string;
+	beforeLabel?: string;
+	afterLabel?: string;
+	showLabels?: boolean;
+	showBeforeLabel?: boolean;
+	showAfterLabel?: boolean;
+	alt?: string;
+}
+
+const {
+	before,
+	after,
+	beforeLabel = "Input",
+	afterLabel = "Prediction",
+	showLabels = true,
+	showBeforeLabel,
+	showAfterLabel,
+	alt = "Image comparison",
+} = Astro.props;
+
+// Per-side flags fall back to the shared `showLabels` toggle.
+const renderBeforeLabel = showBeforeLabel ?? showLabels;
+const renderAfterLabel = showAfterLabel ?? showLabels;
+---
+
+<div class="comparison" data-comparison>
+	<div class="comparison-image">
+		<img src={after} alt={alt} loading="lazy" />
+
+		<div class="comparison-before" data-before>
+			<img src={before} alt="" aria-hidden="true" loading="lazy" />
+		</div>
+
+		{renderBeforeLabel && <div class="comparison-label before-label">{beforeLabel}</div>}
+		{renderAfterLabel && <div class="comparison-label after-label">{afterLabel}</div>}
+
+		<div class="comparison-divider" data-divider>
+			<div class="comparison-handle" aria-hidden="true">
+				<span></span><span></span><span></span>
+			</div>
+		</div>
+
+		<input
+			class="comparison-slider"
+			type="range"
+			min="0"
+			max="100"
+			value="50"
+			aria-label={`Compare ${beforeLabel} and ${afterLabel}`}
+			data-slider
+		/>
+	</div>
+</div>
+
+<script>
+	document.querySelectorAll("[data-comparison]").forEach((comparison) => {
+		const slider = comparison.querySelector<HTMLInputElement>("[data-slider]");
+		const before = comparison.querySelector<HTMLElement>("[data-before]");
+		const divider = comparison.querySelector<HTMLElement>("[data-divider]");
+		if (!slider || !before || !divider) return;
+
+		// Clip the full-size before-image instead of resizing it,
+		// so it never zooms or stretches while dragging.
+		const update = () => {
+			const value = Number(slider.value);
+			before.style.clipPath = `inset(0 ${100 - value}% 0 0)`;
+			divider.style.left = `${value}%`;
+		};
+
+		slider.addEventListener("input", update);
+		update();
+	});
+</script>
+
+<style>
+	.comparison {
+		width: 100%;
+	}
+
+	.comparison-image {
+		position: relative;
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		overflow: hidden;
+		border: 1px solid var(--line);
+		border-radius: 10px;
+		background: var(--figure-bg);
+	}
+
+	.comparison-image > img,
+	.comparison-before img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+	}
+
+	.comparison-before {
+		position: absolute;
+		inset: 0;
+		overflow: hidden;
+		clip-path: inset(0 50% 0 0);
+	}
+
+	.comparison-divider {
+		position: absolute;
+		top: 0;
+		bottom: 0;
+		left: 50%;
+		width: 2px;
+		margin-left: -1px;
+		background: rgba(255, 255, 255, 0.95);
+		box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+		pointer-events: none;
+	}
+
+	.comparison-handle {
+		position: absolute;
+		top: 50%;
+		left: 50%;
+		width: 38px;
+		height: 38px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 3px;
+		transform: translate(-50%, -50%);
+		border-radius: 50%;
+		background: #fff;
+		box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+	}
+
+	.comparison-handle span {
+		width: 2px;
+		height: 13px;
+		border-radius: 2px;
+		background: #526071;
+	}
+
+	.comparison-label {
+		position: absolute;
+		top: 12px;
+		padding: 5px 10px;
+		border-radius: 6px;
+		background: rgba(10, 14, 22, 0.72);
+		color: #fff;
+		font-size: 0.78rem;
+		font-weight: 700;
+		backdrop-filter: blur(8px);
+		pointer-events: none;
+	}
+
+	.before-label {
+		left: 12px;
+	}
+
+	.after-label {
+		right: 12px;
+	}
+
+	.comparison-slider {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		margin: 0;
+		opacity: 0;
+		cursor: ew-resize;
+	}
+
+	.comparison-image:has(.comparison-slider:focus-visible) {
+		outline: 2px solid var(--accent);
+		outline-offset: 3px;
+	}
+</style>

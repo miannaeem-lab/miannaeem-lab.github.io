@@ -1,0 +1,129 @@
+---
+import ImageComparison from "./ImageComparison.astro";
+
+export type MediaType = "none" | "image" | "video" | "pdf" | "comparison";
+
+export interface Props {
+	type?: MediaType;
+	src?: string;
+	alt?: string;
+	before?: string;
+	after?: string;
+	beforeLabel?: string;
+	afterLabel?: string;
+	showLabels?: boolean;
+	showBeforeLabel?: boolean;
+	showAfterLabel?: boolean;
+}
+
+const {
+	type = "none",
+	src,
+	alt = "",
+	before,
+	after,
+	beforeLabel = "Input",
+	afterLabel = "Prediction",
+	showLabels = true,
+	showBeforeLabel,
+	showAfterLabel,
+} = Astro.props;
+---
+
+{type === "image" && src && (
+	<div class="media image-media">
+		<img src={src} alt={alt} loading="lazy" />
+	</div>
+)}
+
+{type === "video" && src && (
+	<div class="media video-media">
+		<video controls playsinline preload="metadata" muted>
+			<source src={src} type="video/mp4" />
+			Your browser does not support video playback.
+		</video>
+	</div>
+)}
+
+{type === "pdf" && src && (
+	<div class="media">
+		<a href={src} target="_blank" rel="noopener" class="pdf-link">
+			<span class="pdf-icon">PDF</span>
+			<span>
+				<strong>View PDF</strong>
+				<small>Open document ↗</small>
+			</span>
+		</a>
+	</div>
+)}
+
+{type === "comparison" && before && after && (
+	<div class="media">
+		<ImageComparison
+			before={before}
+			after={after}
+			beforeLabel={beforeLabel}
+			afterLabel={afterLabel}
+			showLabels={showLabels}
+			showBeforeLabel={showBeforeLabel}
+			showAfterLabel={showAfterLabel}
+			alt={alt}
+		/>
+	</div>
+)}
+
+<style>
+	.media {
+		margin-top: 18px;
+	}
+
+	.image-media img {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 10px;
+		border: 1px solid var(--line);
+		background: var(--figure-bg, #fff);
+	}
+
+	.video-media video {
+		display: block;
+		width: 100%;
+		border-radius: 10px;
+		background: #000;
+	}
+
+	.pdf-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 14px;
+		padding: 12px 16px;
+		border: 1px solid var(--line-strong);
+		border-radius: 10px;
+		background: var(--surface-2);
+		color: var(--ink);
+		transition: border-color 0.2s ease;
+	}
+
+	.pdf-link:hover {
+		border-color: var(--accent);
+	}
+
+	.pdf-icon {
+		padding: 5px 8px;
+		border-radius: 4px;
+		background: #d94a4a;
+		color: #fff;
+		font-size: 0.75rem;
+		font-weight: 800;
+	}
+
+	.pdf-link strong,
+	.pdf-link small {
+		display: block;
+	}
+
+	.pdf-link small {
+		color: var(--muted);
+	}
+</style>
