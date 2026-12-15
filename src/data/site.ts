@@ -353,11 +353,23 @@ export const experience = [
     organization: "Computer Vision Lab, CAIDAS & IFI, University of Würzburg",
     url: "https://www.caidas.uni-wuerzburg.de/",
     location: "Würzburg, Germany",
-    date: "Oct 2022 – present",
+    date: "Oct 2025 – present",
     points: [
-      "Research on efficient semantic segmentation and open-vocabulary perception with foundation models.",
-      "First-author papers at CVPR 2026, ICIP 2026 (Best Student Paper), ICIP 2025 and CVPR Workshops 2025.",
-      "Supervising Master's and Bachelor's theses, Praktika and seminars; lecturing and examining.",
+      "Research on open-vocabulary perception with foundation models and efficient semantic segmentation.",
+      "First-author papers at ICIP 2026 (Best Student Paper) and CVPR 2026 Findings.",
+      "Supervising Master's theses, Praktika and seminars; lecturing and examining.",
+    ],
+  },
+  {
+    role: "Researcher & Teaching Assistant",
+    organization: "Computer Vision Lab, CAIDAS & IFI, University of Würzburg",
+    url: "https://www.caidas.uni-wuerzburg.de/",
+    location: "Würzburg, Germany",
+    date: "Oct 2022 – Sep 2025",
+    points: [
+      "Research on efficient and lightweight semantic segmentation.",
+      "First-author papers at ICIP 2025 and the NTIRE Workshop at CVPR 2025.",
+      "Supervised Master's and Bachelor's theses and Praktika; teaching and examinations.",
     ],
   },
   {
@@ -390,7 +402,7 @@ export const education = [
     distinction: "",
     university: "University of Würzburg",
     url: "https://www.uni-wuerzburg.de/en/",
-    date: "2022 – present",
+    date: "2025 – present",
     detail: "Advisor: Prof. Dr. Radu Timofte",
   },
   {
